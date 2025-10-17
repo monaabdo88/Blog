@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    Options +FollowSymLinks -Indexes -MultiViews
+    DirectoryIndex index.php index.html
+
+    # إذا المشروع داخل مجلد فرعي غيّر /yourproject/ بما يناسب
+    # RewriteBase /yourproject/
+    RewriteBase /
+
+    # لا تُعدّل الملفات/المجلدات الموجودة فعليًا
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # أرسل كل الطلبات إلى index.php
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
